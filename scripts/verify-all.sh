@@ -66,15 +66,26 @@ pack="$(unzip -p "$tmp/p.zip" '*/packages/server/package.json' 2>/dev/null | pyt
 say "live pack (latest.zip)" "${pack:-?}"
 rm -rf "$tmp"
 
-dash="$(grep -o '"[0-9]\+\.[0-9]\+\.[0-9]\+"' "$HERE/../../../../qid-dashboard/lib/probe.mjs" 2>/dev/null | head -1 | tr -d '"')"
-say "dashboard WIDGET_LATEST" "${dash:-?}"
+# The dashboard's declared WIDGET_LATEST lives in a sibling repo that only
+# exists on the lab machine. From an unzipped pack that path is absent, and a
+# missing lab-only probe must not fail the run: every downloader who ran this
+# was being told "VERSION MISMATCH" on a healthy release.
+DASH_PROBE="$HERE/../../../../qid-dashboard/lib/probe.mjs"
+if [ -f "$DASH_PROBE" ]; then
+  dash="$(grep -o '"[0-9]\+\.[0-9]\+\.[0-9]\+"' "$DASH_PROBE" 2>/dev/null | head -1 | tr -d '"')"
+  say "dashboard WIDGET_LATEST" "${dash:-?}"
+else
+  dash=""
+  say "dashboard WIDGET_LATEST" "(lab-only check, skipped here)"
+fi
 
-if [ -n "$lab" ] && [ "v$lab" = "$widget" ] && [ "$lab" = "$pack" ] && [ "$lab" = "$dash" ]; then
+if [ -n "$lab" ] && [ "v$lab" = "$widget" ] && [ "$lab" = "$pack" ] && { [ -z "$dash" ] || [ "$lab" = "$dash" ]; }; then
   echo
   echo "Versions agree at $lab"
 else
   echo
-  echo "VERSION MISMATCH - the release chain did not complete. See the four stages in PUBLISHING.md."
+  echo "VERSION MISMATCH - a release did not reach every surface. The chain is:"
+  echo "lab -> publish-public.sh -> release repo -> build-release-pack.sh -> qid.dev (zips + widget)."
   fails=$((fails + 1))
 fi
 

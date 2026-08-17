@@ -79,7 +79,7 @@ them makes debugging obvious rather than mysterious:
 | `POST /qid/challenge` | issue a one-time challenge bound to your origin, plus the browser's poll secret |
 | `POST /qid/verify` | verify a proof pasted in this browser, create or find the account, set the session cookie |
 | `POST /qid/proof` | a phone wallet submits its proof here after scanning the QR |
-| `GET /qid/poll` | the browser that issued the challenge claims the session once the proof lands |
+| `GET /qid/poll` | the browser that issued the challenge polls with its poll secret. Once a phone proof lands it answers `{ status: "confirm", address }` and mints nothing; after the user accepts that address the browser calls again with `&confirm=1` and that claims the session (1.7.0+, the QR fixation fix) |
 | `GET /qid/session` | `{ address, account, expiresAt }`, or 401 |
 | `POST /qid/logout` | clear the cookie |
 

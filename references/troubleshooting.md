@@ -10,6 +10,7 @@ most of these directly and saves you the guessing.
 |---|---|
 | Every proof rejected, reason `bad_origin` | `origin` is not the exact origin users land on. Apex vs www, http vs https, or a stray port or trailing slash. |
 | QR renders, then flips to "expired" within seconds | Multiple instances with per-process stores. The instance answering `/poll` never saw the nonce `/challenge` issued. |
+| Phone says it signed, but QR sign-in never completes — no error anywhere | A pre-1.7.0 widget against a 1.7.0+ server. `/poll` now answers `{ status: "confirm" }` first, which an old widget does not understand, so it polls forever; the server warns in its log after 8 confirm-stage polls on one nonce. Update the widget (the hosted one is always current). `confirmAddress: false` restores the old one-call flow only if you ship your own address-confirmation UX — without one it re-opens the QR fixation. |
 | Copy-paste sign-in works, phone or QR sign-in does nothing | `apiPath` not passed, so `proof_url` points at a route that 404s. Classic on Next.js, where routes live under `/api/qid`. |
 | Sign-in succeeds, then the user is immediately signed out | The session cookie is not reaching your server: a cross-origin backend without a same-origin `/qid/*` rewrite, or plain http so a `Secure` cookie is dropped. |
 | `nonce_unknown` on a proof the user just signed | The nonce expired (default TTL 5 minutes), was already used, or was burned by widget rotation. Also what an unshared store looks like. |

@@ -53,7 +53,7 @@ bun skills/qid-connect/scripts/check-integration.mjs http://localhost:3000
 node skills/qid-connect/scripts/check-integration.mjs https://www.yourapp.com --api /api/qid
 ```
 
-Eleven checks, no wallet and no keys required. It catches the mistakes that leave
+Twelve checks, no wallet and no keys required. It catches the mistakes that leave
 no error in the browser at all: an `origin` that does not match where users land,
 a `proof_url` your users' phones would 404 against, per-process stores on a
 multi-instance deployment, a Content-Security-Policy that blocks the widget, a
