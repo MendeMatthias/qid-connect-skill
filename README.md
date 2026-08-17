@@ -15,6 +15,11 @@ time in a qID integration used to go on a handful of mistakes that produce no
 error in the browser at all; the skill knows them, and the checker below finds
 them in seconds instead of an afternoon.
 
+Working agent-first? [qid.dev/ai](https://qid.dev/ai/) has a one-paragraph
+bootstrap prompt that teaches any assistant the whole estate, and
+[qid.dev/llms.txt](https://qid.dev/llms.txt) is the machine-readable index it
+starts from.
+
 ## Install
 
 **Claude Code** (project or personal):
