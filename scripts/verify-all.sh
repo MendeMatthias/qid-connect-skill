@@ -13,7 +13,7 @@
 # (CSS, CSP, the widget), open the page and look at it as well - that is the
 # failure this suite has already missed once.
 #
-# SPDX-License-Identifier: MIT
+# SPDX-License-Identifier: Apache-2.0
 
 set -uo pipefail
 BUN="${BUN:-$HOME/.bun/bin/bun}"
