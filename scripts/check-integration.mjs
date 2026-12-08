@@ -15,7 +15,7 @@
 //
 // Exit 0 = every check passed. 1 = a check failed. 2 = could not run.
 //
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: Apache-2.0
 
 const TIMEOUT_MS = 10_000;
 

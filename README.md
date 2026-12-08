@@ -82,4 +82,4 @@ are done.
 
 ## License
 
-MIT. The qID name and mark are not covered by it.
+Licensed under the Apache License 2.0. The qID name and mark are not covered by it.

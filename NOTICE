@@ -1,0 +1,9 @@
+qID Connect skill
+Copyright 2026 Matthias Mende
+
+Licensed under the Apache License, Version 2.0. See the file LICENSE.
+
+This repository is a copy of the skill that ships inside qID Connect
+(skills/qid-connect). The skill as published here up to commit d7bb8e4
+(18 August 2026), and inside the qID Connect packs up to version 1.7.2, was
+published under the MIT License. Those copies stay under it.
