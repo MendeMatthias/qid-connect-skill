@@ -56,6 +56,7 @@ location /qid/ {
   proxy_set_header Host $host;
   proxy_set_header X-Forwarded-Proto $scheme;
   # do not touch the Origin header: the login-CSRF guard reads it
+  # X-Qid-Poll-Secret must arrive too; nginx forwards it by default
 }
 ```
 

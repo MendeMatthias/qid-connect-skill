@@ -23,10 +23,13 @@ app.get("/api/me", requireQidSession(qid), (req, res) => {
 ```
 
 A body parser is optional here, and its position does not matter. The
-middleware reads and parses the body itself when no parser has run
-(`middleware.js:35-47` returns `req.body` if one did, and drains the stream
-otherwise), so `express.json()` is a convenience for the rest of your app rather
-than a requirement of this one.
+middleware reads and parses the body itself when no parser has run (it uses
+`req.body` if one did, and drains the stream otherwise), so `express.json()` is
+a convenience for the rest of your app rather than a requirement of this one.
+Either way the 64 KB body cap holds: on a pre-parsed body it is enforced on the
+declared Content-Length and on the parsed body's size. The parser's own limit
+still decides how much it buffers first, so `express.json({ limit: "64kb" })`
+keeps the two aligned.
 
 `requireQidSession` answers 401 for anonymous callers and populates
 `req.qidSession` otherwise, so route handlers stay free of auth logic.
